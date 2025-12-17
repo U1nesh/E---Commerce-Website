@@ -9,7 +9,7 @@ connectdb();
 const app = express();
 
 app.use(cors({
-    origin: 'http://localhost:5173', 
+    origin: 'http://15.207.16.170:5173', 
     credentials: true
 }));
 app.use(express.json());
