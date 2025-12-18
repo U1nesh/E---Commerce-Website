@@ -1,22 +1,17 @@
-const express = require("express");
-const ProductRoute = require("./routes/productRoute") 
-const dotenv = require("dotenv");
-const connectdb = require("./config/db"); 
-const cors = require("cors");
+require('dotenv').config(); 
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
 
-dotenv.config();
-connectdb(); 
 const app = express();
-
-app.use(cors({
-    origin: 'http://15.207.16.170:5173', 
-    credentials: true
-}));
+app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
-app.use("/api", ProductRoute);
+const dbURI = process.env.MONGO_URI; 
+
+mongoose.connect(dbURI)
+  .then(() => console.log("✅ Connected to MongoDB Atlas"))
+  .catch(err => console.log("❌ DB Error:", err));
+
 const PORT = process.env.PORT || 5001;
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
